@@ -1,0 +1,41 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  color: #263a30;
+  background: #f6f3eb;
+  line-height: 1.5;
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15;
+  margin: 4px 0 12px;
+  letter-spacing: -0.5px;
+}
+h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 20px;
+  margin: 10px 0;
+}
+h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  margin: 0;
+}
+p {
+  margin: 8px 0 16px;
+}
+a {
+  color: #285543;
+}
+:focus-visible {
+  outline: 3px solid #b66a00;
+  outline-offset: 3px;
+}

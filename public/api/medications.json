@@ -1,0 +1,68 @@
+[
+  {
+    "id": "rx-1001",
+    "name": "Atorvastatin",
+    "strength": "20 mg",
+    "form": "Tablet",
+    "supply": 90,
+    "priceCents": 1200,
+    "refills": 2,
+    "status": "ready",
+    "prescriber": "Dr. Morgan Lee"
+  },
+  {
+    "id": "rx-1002",
+    "name": "Lisinopril",
+    "strength": "10 mg",
+    "form": "Tablet",
+    "supply": 90,
+    "priceCents": 900,
+    "refills": 3,
+    "status": "ready",
+    "prescriber": "Dr. Morgan Lee"
+  },
+  {
+    "id": "rx-1003",
+    "name": "Metformin HCl",
+    "strength": "500 mg",
+    "form": "Tablet",
+    "supply": 90,
+    "priceCents": 1500,
+    "refills": 1,
+    "status": "ready",
+    "prescriber": "Dr. Jordan Kim"
+  },
+  {
+    "id": "rx-1004",
+    "name": "Levothyroxine",
+    "strength": "50 mcg",
+    "form": "Tablet",
+    "supply": 90,
+    "priceCents": 1100,
+    "refills": 0,
+    "status": "renewal",
+    "prescriber": "Dr. Jordan Kim"
+  },
+  {
+    "id": "rx-1005",
+    "name": "Amlodipine",
+    "strength": "5 mg",
+    "form": "Tablet",
+    "supply": 90,
+    "priceCents": 800,
+    "refills": 2,
+    "status": "too-soon",
+    "prescriber": "Dr. Morgan Lee"
+  },
+  {
+    "id": "rx-1006",
+    "name": "Omeprazole",
+    "strength": "20 mg",
+    "form": "Capsule",
+    "supply": 30,
+    "priceCents": 700,
+    "refills": 2,
+    "status": "ready",
+    "prescriber": "Dr. Taylor Chen"
+  }
+]
