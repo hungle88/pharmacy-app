@@ -1,3 +1,25 @@
-node_modules/
-dist/
-coverage/
+# Dependencies
+/node_modules/
+
+# Build and test output
+/dist/
+/coverage/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Logs and tool caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.vite/
+*.tsbuildinfo
+
+# Editor and operating system files
+.DS_Store
+.idea/
+.vscode/
+*.swp
