@@ -4,11 +4,12 @@ import {
   useAppSelector,
   selectSubtotal,
   selectCartItems,
-} from '../store';
-import { removeItem } from '../features/cart';
+} from '../app/store';
+import { removeItem } from '../slices/cart';
 import { money } from '../types';
-import { Summary } from '../components/Summary';
-import '../styles/checkout.css';
+import { Summary } from './Summary';
+import styles from './components.module.css';
+import pageStyles from './Cart.module.css';
 
 export function Cart() {
   const dispatch = useAppDispatch();
@@ -16,22 +17,22 @@ export function Cart() {
   const subtotal = useAppSelector(selectSubtotal);
   return (
     <>
-      <p className='eyebrow'>STEP 1 OF 3</p>
+      <p className={styles.eyebrow}>STEP 1 OF 3</p>
       <h1>Your cart</h1>
       {!items.length ? (
-        <div className='card'>
+        <div className={styles.card}>
           <h2>Your cart is empty</h2>
           <p>Add eligible prescriptions to get started.</p>
-          <Link className='button' to='/'>
+          <Link className={styles.button} to='/'>
             Browse medications
           </Link>
         </div>
       ) : (
-        <div className='split'>
-          <section className='card'>
+        <div className={pageStyles.cartColumns}>
+          <section className={styles.card}>
             <h2>{items.length} prescriptions</h2>
             {items.map((item) => (
-              <div className='cart-row' key={item.id}>
+              <div className={pageStyles.medicationRow} key={item.id}>
                 <div>
                   <h3>
                     {item.name} {item.strength}
@@ -40,7 +41,7 @@ export function Cart() {
                     {item.supply}-day supply · {item.form}
                   </p>
                   <button
-                    className='text-button'
+                    className={styles.textButton}
                     aria-label={`Remove ${item.name}`}
                     onClick={() => dispatch(removeItem(item.id))}
                   >
@@ -54,7 +55,10 @@ export function Cart() {
           </section>
           <div>
             <Summary subtotal={subtotal} />
-            <Link className='button full' to='/checkout'>
+            <Link
+              className={`${styles.button} ${styles.full}`}
+              to='/checkout'
+            >
               Continue to checkout
             </Link>
           </div>

@@ -5,11 +5,12 @@ import {
   useAppSelector,
   selectCartItems,
   selectSubtotal,
-} from '../store';
-import { placeOrder, saveShipping } from '../features/checkout';
+} from '../app/store';
+import { placeOrder, saveShipping } from '../slices/checkout';
 import { shippingFee, type Shipping } from '../types';
-import { Summary } from '../components/Summary';
-import '../styles/checkout.css';
+import { Summary } from './Summary';
+import styles from '../components/components.module.css';
+import pageStyles from './Checkout.module.css';
 
 export function Checkout() {
   const dispatch = useAppDispatch();
@@ -50,14 +51,14 @@ export function Checkout() {
   }
   return (
     <>
-      <p className='eyebrow'>STEP 2 OF 3</p>
+      <p className={styles.eyebrow}>STEP 2 OF 3</p>
       <h1>Checkout</h1>
       <p>Review delivery details before placing your simulated order.</p>
-      <div className='split'>
-        <form className='card' onSubmit={submit}>
+      <div className={pageStyles.checkoutColumns}>
+        <form className={styles.card} onSubmit={submit}>
           <fieldset disabled={busy}>
             <legend>Shipping address</legend>
-            <div className='fields'>
+            <div className={pageStyles.shippingFields}>
               <label>
                 Full name
                 <input
@@ -77,7 +78,7 @@ export function Checkout() {
                   onChange={(e) => update('email', e.target.value)}
                 />
               </label>
-              <label className='wide'>
+              <label className={pageStyles.streetAddress}>
                 Street address
                 <input
                   required
@@ -124,7 +125,7 @@ export function Checkout() {
           </fieldset>
           <fieldset disabled={busy}>
             <legend>Delivery method</legend>
-            <label className='choice'>
+            <label className={pageStyles.inlineOption}>
               <input
                 type='radio'
                 name='method'
@@ -133,7 +134,7 @@ export function Checkout() {
               />{' '}
               Standard delivery — Free
             </label>
-            <label className='choice'>
+            <label className={pageStyles.inlineOption}>
               <input
                 type='radio'
                 name='method'
@@ -146,7 +147,7 @@ export function Checkout() {
           <fieldset disabled={busy}>
             <legend>Payment</legend>
             <p>Demo payment • No card information required.</p>
-            <label className='choice'>
+            <label className={pageStyles.inlineOption}>
               <input
                 type='checkbox'
                 required
@@ -157,7 +158,7 @@ export function Checkout() {
             </label>
           </fieldset>
           {error && <p role='alert'>{error}</p>}
-          <button className='full' disabled={busy || !agreed}>
+          <button className={styles.full} disabled={busy || !agreed}>
             {busy ? 'Placing order…' : 'Place order'}
           </button>
           {!busy && <Link to='/cart'>Back to cart</Link>}

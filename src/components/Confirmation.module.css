@@ -1,40 +1,16 @@
-.split {
+.orderColumns {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 24px;
   align-items: start;
   margin: 20px 0;
 }
-.cart-row {
+.prescriptionRow {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   border-bottom: 1px solid #e1ddd2;
   padding: 16px 0;
-}
-.fields {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-}
-.wide {
-  grid-column: 1/-1;
-}
-fieldset {
-  border: 0;
-  margin: 0 0 24px;
-  padding: 0;
-  min-width: 0;
-}
-legend {
-  font-size: 20px;
-  font-weight: 700;
-  margin-bottom: 14px;
-}
-.choice {
-  flex-direction: row;
-  align-items: center;
-  margin: 12px 0;
 }
 .confirmation {
   text-align: center;
@@ -51,8 +27,7 @@ legend {
   margin: auto;
 }
 @media (max-width: 700px) {
-  .split,
-  .fields {
+  .orderColumns {
     grid-template-columns: 1fr;
   }
 }

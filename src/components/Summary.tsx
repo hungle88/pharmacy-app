@@ -1,5 +1,6 @@
 import { money } from '../types';
-import './Summary.css';
+import styles from './components.module.css';
+import summaryStyles from './Summary.module.css';
 
 export function Summary({
   subtotal,
@@ -9,7 +10,7 @@ export function Summary({
   shipping?: number;
 }) {
   return (
-    <aside className='card summary' aria-label='Order summary'>
+    <aside className={styles.card} aria-label='Order summary'>
       <h2>Order summary</h2>
       <dl>
         <div>
@@ -20,12 +21,14 @@ export function Summary({
           <dt>Shipping</dt>
           <dd>{shipping ? money(shipping) : 'Free'}</dd>
         </div>
-        <div className='total'>
+        <div className={summaryStyles.total}>
           <dt>Estimated total</dt>
           <dd>{money(subtotal + shipping)}</dd>
         </div>
       </dl>
-      <p className='muted'>Illustrative prices only. No actual charges.</p>
+      <p className={styles.muted}>
+        Illustrative prices only. No actual charges.
+      </p>
     </aside>
   );
 }

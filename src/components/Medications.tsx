@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useAppDispatch, useAppSelector, selectSubtotal } from '../store';
-import { loadMedications } from '../features/medications';
-import { addItem } from '../features/cart';
+import { useAppDispatch, useAppSelector, selectSubtotal } from '../app/store';
+import { loadMedications } from '../slices/medications';
+import { addItem } from '../slices/cart';
 import { money } from '../types';
-import './Medications.css';
+import styles from '../components/components.module.css';
+import pageStyles from './Medications.module.css';
 
 const statusText = {
   ready: 'Ready to refill',
@@ -39,17 +40,17 @@ export function Medications() {
     );
   return (
     <>
-      <div className='heading'>
+      <div className={pageStyles.heading}>
         <div>
-          <p className='eyebrow'>Your prescriptions</p>
+          <p className={styles.eyebrow}>Your prescriptions</p>
           <h1>Medications</h1>
           <p>Check what’s ready and add refills to your cart.</p>
         </div>
-        <Link className='button secondary' to='/cart'>
+        <Link className={`${styles.button} ${styles.secondary}`} to='/cart'>
           View cart ({cart.length})
         </Link>
       </div>
-      <div className='toolbar card'>
+      <div className={`${pageStyles.toolbar} ${styles.card}`}>
         <label>
           Search medications
           <input
@@ -76,14 +77,14 @@ export function Medications() {
           </select>
         </label>
       </div>
-      <p role='status' className='notice'>
+      <p role='status' className={pageStyles.notice}>
         {notice}
       </p>
       {(status === 'loading' || status === 'idle') && (
         <p role='status'>Loading medications…</p>
       )}
       {status === 'failed' && (
-        <div role='alert' className='card'>
+        <div role='alert' className={styles.card}>
           {error}{' '}
           <button onClick={() => void dispatch(loadMedications())}>
             Retry
@@ -92,15 +93,26 @@ export function Medications() {
       )}
       {status === 'succeeded' && (
         <>
-          <p className='muted'>{visible.length} prescriptions</p>
+          <p className={styles.muted}>{visible.length} prescriptions</p>
           {!visible.length && <p>No medications match your search.</p>}
-          <section className='med-list' aria-label='Prescriptions'>
+          <section className={pageStyles.medList} aria-label='Prescriptions'>
             {visible.map((item) => {
               const added = cart.some((x) => x.id === item.id);
               return (
-                <article className='med med-row' key={item.id}>
-                  <div className='med-identity'>
-                    <span className={`pill ${item.status}`}>
+                <article
+                  className={`${pageStyles.med} ${pageStyles.medRow}`}
+                  key={item.id}
+                >
+                  <div className={pageStyles.medIdentity}>
+                    <span
+                      className={`${pageStyles.pill} ${
+                        item.status === 'ready'
+                          ? pageStyles.ready
+                          : item.status === 'renewal'
+                            ? pageStyles.renewal
+                            : ''
+                      }`}
+                    >
                       {statusText[item.status]}
                     </span>
                     <h2>{item.name}</h2>
@@ -108,7 +120,7 @@ export function Medications() {
                       {item.strength} · {item.form}
                     </p>
                   </div>
-                  <dl className='med-details'>
+                  <dl className={pageStyles.medDetails}>
                     <div>
                       <dt>Days supply</dt>
                       <dd>{item.supply}</dd>
@@ -122,7 +134,7 @@ export function Medications() {
                       <dd>{item.prescriber}</dd>
                     </div>
                   </dl>
-                  <div className='med-bottom'>
+                  <div className={pageStyles.medBottom}>
                     <div>
                       <small>Estimated cost</small>
                       <strong>{money(item.priceCents)}</strong>
@@ -151,8 +163,11 @@ export function Medications() {
         </>
       )}
       {cart.length > 0 && (
-        <section className='checkout-bar' aria-label='Cart checkout summary'>
-          <div className='checkout-bar-inner'>
+        <section
+          className={pageStyles.checkoutBar}
+          aria-label='Cart checkout summary'
+        >
+          <div className={pageStyles.checkoutBarInner}>
             <div>
               <strong>
                 {cart.length} {cart.length === 1 ? 'medication' : 'medications'}{' '}
@@ -160,7 +175,10 @@ export function Medications() {
               </strong>
               <span>Estimated subtotal: {money(subtotal)}</span>
             </div>
-            <Link className='button' to='/cart'>
+            <Link
+              className={`${styles.button} ${pageStyles.checkoutButton}`}
+              to='/cart'
+            >
               Review cart
             </Link>
           </div>

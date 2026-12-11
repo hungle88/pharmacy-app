@@ -1,4 +1,4 @@
-:root {
+:global(:root) {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
     sans-serif;
   color: #263a30;

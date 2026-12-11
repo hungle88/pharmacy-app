@@ -1,23 +1,24 @@
 import { Link } from 'react-router-dom';
-import { useAppSelector } from '../store';
+import { useAppSelector } from '../app/store';
 import { money } from '../types';
-import '../styles/checkout.css';
+import styles from '../components/components.module.css';
+import pageStyles from './Confirmation.module.css';
 
 export function Confirmation() {
   const order = useAppSelector((s) => s.checkout.order);
   
   if (!order)
     return (
-      <div className='card'>
+      <div className={styles.card}>
         <h1>No recent order</h1>
         <Link to='/'>Return to medications</Link>
       </div>
     );
   return (
     <>
-      <p className='eyebrow'>STEP 3 OF 3</p>
-      <section className='card confirmation'>
-        <div className='check' aria-hidden='true'>
+      <p className={styles.eyebrow}>STEP 3 OF 3</p>
+      <section className={`${styles.card} ${pageStyles.confirmation}`}>
+        <div className={pageStyles.check} aria-hidden='true'>
           ✓
         </div>
         <h1>Order confirmed!</h1>
@@ -27,11 +28,11 @@ export function Confirmation() {
         </p>
         <p>No medication will be shipped and no payment was collected.</p>
       </section>
-      <div className='split'>
-        <section className='card'>
+      <div className={pageStyles.orderColumns}>
+        <section className={styles.card}>
           <h2>Order details</h2>
           {order.items.map((item) => (
-            <div className='cart-row' key={item.id}>
+            <div className={pageStyles.prescriptionRow} key={item.id}>
               <span>
                 {item.name} {item.strength}
               </span>
@@ -41,7 +42,7 @@ export function Confirmation() {
           <p>Shipping: {money(order.shippingCost)}</p>
           <h3>Order total: {money(order.total)}</h3>
         </section>
-        <section className='card'>
+        <section className={styles.card}>
           <h2>Delivery details</h2>
           <p>
             {order.shipping.fullName}
@@ -56,7 +57,7 @@ export function Confirmation() {
           </p>
         </section>
       </div>
-      <Link className='button' to='/'>
+      <Link className={styles.button} to='/'>
         Return to medications
       </Link>
     </>

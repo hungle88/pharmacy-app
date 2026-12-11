@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useAppSelector } from './store';
-import { Medications } from './pages/Medications';
-import { Cart } from './pages/Cart';
-import { Checkout } from './pages/Checkout';
-import { Confirmation } from './pages/Confirmation';
-import './App.css';
+import { Medications } from './components/Medications';
+import { Cart } from './components/Cart';
+import { Checkout } from './components/Checkout';
+import { Confirmation } from './components/Confirmation';
+import styles from './App.module.css';
 
 export default function App() {
   const count = useAppSelector((s) => s.cart.items.length);
@@ -18,20 +18,33 @@ export default function App() {
   
   return (
     <>
-      <a className='skip' href='#main'>
+      <a className={styles.skip} href='#main'>
         Skip to content
       </a>
       <header>
-        <div className='header-inner'>
-          <Link className='brand' to='/'>
-            <span className='brand-mark'>+</span> My Pharmacy{' '}
+        <div className={styles.headerInner}>
+          <Link className={styles.brand} to='/'>
+            <span className={styles.brandMark}>+</span> My Pharmacy{' '}
             <small>DEMO</small>
           </Link>
           <nav aria-label='Main navigation'>
-            <NavLink end to='/'>
+            <NavLink
+              end
+              to='/'
+              className={({ isActive }) =>
+                isActive ? styles.active : undefined
+              }
+            >
               Medications
             </NavLink>
-            <NavLink to='/cart'>Cart ({count})</NavLink>
+            <NavLink
+              to='/cart'
+              className={({ isActive }) =>
+                isActive ? styles.active : undefined
+              }
+            >
+              Cart ({count})
+            </NavLink>
           </nav>
         </div>
       </header>

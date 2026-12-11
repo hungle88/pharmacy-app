@@ -1,8 +1,8 @@
 import { configureStore, createSelector } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
-import medications from './features/medications';
-import cart from './features/cart';
-import checkout from './features/checkout';
+import medications from '../slices/medications';
+import cart from '../slices/cart';
+import checkout from '../slices/checkout';
 
 export const makeStore = () =>
   configureStore({ reducer: { medications, cart, checkout } });
